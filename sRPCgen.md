@@ -61,6 +61,22 @@ This will add the `file_extension=EXT` to the `--csharp_opt` argument to the pro
 
 Default is `.cs`.
 
+## Argument `--error-format=FORMAT`
+
+Set the error output format for sRPCgen and protoc. Only the following formats are supported:
+
+| Format | Description |
+|-|-|
+| `default` | The default format for the output |
+| `msvs` | The output format that is used by Microsoft Visual Studio |
+
+## Argument `--empty-support`
+
+Adds special support for the type `google.protobuf.Empty`. If this is set any request or response that
+are of this type will be omit in the user Api. This simplify the usage with the generated code.
+
+The messages that are sent with this support are identical without this support.
+
 ## Argument `-v`, `--verbose`
 
 Print more information about the build process. This is useful for debugging your code.
