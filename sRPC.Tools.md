@@ -88,3 +88,4 @@ Some settings can be set if you define the environment variable.
 | `Srpc_ProtoExt` | `SRPC_PROTO_EXT` | `.g.cs` | The extension for your generated message files |
 | `Srpc_AutoSearchProj` | `SRPC_AUTO_SEARCH_PROJ` | `false` | defines the mode which files should be generated |
 | `Srpc_EmptySupport` | `SRPC_EMPTY_SUPPORT` | `false` | enables special support for `google.protobuf.Empty` types |
+| `Srpc_IgnoreUnwrap` | `SRPC_IGNORE_UNWRAP` | `google.protobuf.Empty` | Ignores the unwrapped call for some request messages. The types are delimited with `;`. The Environment variable is always in the list included |
