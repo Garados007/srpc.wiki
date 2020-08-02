@@ -72,7 +72,7 @@ Set the error output format for sRPCgen and protoc. Only the following formats a
 
 ## Argument `--ignore-unwrap=TYPE`
 
-sRPCgen will try to generate Api client calls with unwrapped request messages. The user can call the same method like this:
+sRPCgen will try to generate Api client calls with unwrapped request messages. The user can call methods like this:
 
 ```csharp
 // explicit creation of request messages
@@ -83,7 +83,7 @@ var response = await api.RandomNumbers(new RandomNumbersRequest
     MaxValue = 100,
 });
 // unwrapped call. The Api method will create the request message for you
-var response = await = api.RandomNumbers(count: 15, minValue: 0, maxValue: 100);
+var response = await api.RandomNumbers(count: 15, minValue: 0, maxValue: 100);
 ```
 
 If you intend that some request messages should not have an unwrapped call, you can add this argument to the build. This argument can be defined more than once for different types. The type name is the complete protobuf type name including the package name.
