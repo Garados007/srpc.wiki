@@ -70,6 +70,26 @@ Set the error output format for sRPCgen and protoc. Only the following formats a
 | `default` | The default format for the output |
 | `msvs` | The output format that is used by Microsoft Visual Studio |
 
+## Argument `--ignore-unwrap=TYPE`
+
+sRPCgen will try to generate Api client calls with unwrapped request messages. The user can call the same method like this:
+
+```csharp
+// explicit creation of request messages
+var response = await api.RandomNumbers(new RandomNumbersRequest
+{
+    Count = 15,
+    MinValue = 0,
+    MaxValue = 100,
+});
+// unwrapped call. The Api method will create the request message for you
+var response = await = api.RandomNumbers(count: 15, minValue: 0, maxValue: 100);
+```
+
+If you intend that some request messages should not have an unwrapped call, you can add this argument to the build. This argument can be defined more than once for different types. The type name is the complete protobuf type name including the package name.
+
+It is recommended to ignore empty types like `google.protobuf.Empty`. If you define the argument `--empty-support` the type `google.protobuf.Empty` is automaticly ignored.
+
 ## Argument `--empty-support`
 
 Adds special support for the type `google.protobuf.Empty`. If this is set any request or response that
